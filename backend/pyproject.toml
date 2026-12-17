@@ -1,0 +1,18 @@
+[project]
+name = "careerpilot-ai-backend"
+version = "0.1.0"
+description = "CareerPilot AI FastAPI + LangGraph + pgvector backend"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+ignore = ["B008", "S101", "S105", "S106", "S110", "S112", "E501"]
