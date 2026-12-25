@@ -15,10 +15,36 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://careerpilot-ai-web-sepia.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(APP_URL),
   title: "CareerPilot AI — Conversational Career Discovery & Semantic Job Search",
   description:
-    "Intelligent conversational career agent powered by hybrid semantic search, resume intelligence, and personalised job recommendations.",
+    "Intelligent conversational career agent powered by hybrid PostgreSQL FTS + pgvector RRF search, resume intelligence, and personalised recommendations.",
+  openGraph: {
+    title: "CareerPilot AI — Conversational Career Discovery & Semantic Job Search",
+    description:
+      "9-node LangGraph career agent, hybrid pgvector + FTS retrieval, PDF/DOCX resume intelligence, and 60-case evaluation suite.",
+    url: APP_URL,
+    siteName: "CareerPilot AI",
+    type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "CareerPilot AI — Conversational Career Discovery & Hybrid Semantic Job Search",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CareerPilot AI — Conversational Career Discovery & Semantic Job Search",
+    description:
+      "9-node LangGraph career agent, hybrid pgvector + FTS retrieval, PDF/DOCX resume intelligence, and 60-case evaluation suite.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function RootLayout({
