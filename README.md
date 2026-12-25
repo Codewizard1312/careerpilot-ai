@@ -4,7 +4,10 @@
 
 Built by **Ayush Bhushan** using a zero-cost, cloud-first modular architecture designed for production reliability, strict data isolation, and transparent evaluation.
 
-> **Status Note**: Live cloud deployment URLs and screenshots will be added once Supabase, Render, and Vercel environments are connected and verified. Demonstration job listings in `datasets/samples/` are clearly marked `is_synthetic: true` (`source: synthetic_demo`).
+> **Live Links**:
+> - **Frontend (Vercel)**: https://careerpilot-ai-web-sepia.vercel.app
+> - **Repository (GitHub)**: https://github.com/Codewizard1312/careerpilot-ai
+> - **Database (Supabase)**: Provisioned & migrated (`pgvector` + `tsvector` + RLS); Render backend deployment & Supabase job seeding require `.env` credentials (`DATABASE_URL`, `SUPABASE_JWT_SECRET`, `GEMINI_API_KEY`). Demonstration job listings in `datasets/samples/` are clearly marked `is_synthetic: true` (`source: synthetic_demo`).
 
 ---
 
