@@ -4,16 +4,17 @@ Revision ID: 001_initial_schema
 Revises:
 Create Date: 2026-12-17
 """
-from typing import Sequence, Union
+from collections.abc import Sequence
+
 from alembic import op
-import sqlalchemy as sa
-from app.db.base import Base
+
 import app.models  # noqa: F401
+from app.db.base import Base
 
 revision: str = "001_initial_schema"
-down_revision: Union[str, None] = None
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | None = None
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 USER_OWNED_TABLES = [
     "user_preferences",
@@ -59,6 +60,9 @@ def upgrade() -> None:
             "CREATE INDEX IF NOT EXISTS ix_jobs_search_tsv ON jobs USING GIN (search_tsv);"
         )
         op.execute(
+            "CREATE INDEX IF NOT EXISTS ix_agent_tool_calls_message_id ON agent_tool_calls (message_id);"
+        )
+        op.execute(
             """
             CREATE INDEX IF NOT EXISTS ix_job_embeddings_hnsw
             ON job_embeddings USING hnsw (embedding vector_cosine_ops)
@@ -93,11 +97,12 @@ def upgrade() -> None:
                         SELECT 1 FROM pg_policies WHERE tablename = '{tbl}' AND policyname = '{tbl}_owner_policy'
                     ) THEN
                         CREATE POLICY {tbl}_owner_policy ON {tbl}
-                            USING (auth.uid()::text = user_id::text)
-                            WITH CHECK (auth.uid()::text = user_id::text);
+                            TO authenticated
+                            USING ((select auth.uid())::text = user_id::text)
+                            WITH CHECK ((select auth.uid())::text = user_id::text);
                     END IF;
                 END $$;
-                """
+                """  # noqa: S608
             )
 
         # Public read access for active jobs, companies, skills
@@ -114,7 +119,7 @@ def upgrade() -> None:
                             FOR SELECT USING (true);
                     END IF;
                 END $$;
-                """
+                """  # noqa: S608
             )
 
 
